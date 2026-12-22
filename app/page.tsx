@@ -6,6 +6,7 @@ import {
   CONTACT_EMAIL,
   DEMO_FEEDBACK_URL,
   DEMO_LINK,
+  FOUNDING_OFFER,
   PRICE,
   PRICE_LOCAL,
   SITE_URL,
@@ -187,6 +188,8 @@ html{scroll-behavior:smooth}
 .mf-qr{width:100%;height:auto;display:block}
 .mf-qr svg{width:100%;height:auto;display:block}
 .mf-note a{color:var(--green);font-weight:600}
+.mf-offer{display:block;background:#fff6dc;border:1px solid #f2d27a;color:#5c4100;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:600;margin:18px 0 0;max-width:520px}
+.mf-pcard .mf-offer{margin:14px auto 0;text-align:center}
 .mf-local{display:block;font-size:14px;color:var(--muted);margin-top:8px}
 .mf-about{max-width:640px;margin:0 auto;text-align:center;font-size:19px;color:var(--ink)}
 .mf-wa{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:8px;background:#1f9d55;color:#fff!important;text-decoration:none;font-weight:700;font-size:15px;padding:12px 18px;border-radius:99px;box-shadow:0 10px 24px #0003}
@@ -281,6 +284,7 @@ export default async function Home() {
               <a className="mf-btn ghost" href="#how">See how it works</a>
             </div>
             <p className="mf-note">Free for 30 days · No contract · We set everything up for you</p>
+            {FOUNDING_OFFER && <p className="mf-offer">{FOUNDING_OFFER}</p>}
             {DEMO_FEEDBACK_URL && (
               <p className="mf-note">
                 <a href={DEMO_FEEDBACK_URL}>Or try the guest page yourself →</a>
@@ -354,6 +358,7 @@ export default async function Home() {
             <span className="mf-free">30 days free</span>
             <div className="mf-amt">{PRICE} <small>per branch / month</small></div>
             <span className="mf-local">{PRICE_LOCAL}</span>
+            {FOUNDING_OFFER && <span className="mf-offer">{FOUNDING_OFFER}</span>}
             <ul className="mf-list">
               <li>QR code for every branch, with your logo and colours</li>
               <li>Instant email alerts for low ratings</li>
