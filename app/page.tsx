@@ -35,6 +35,12 @@ export const metadata: Metadata = {
 }
 
 const DEMO_LABEL = WHATSAPP_LINK ? 'Chat on WhatsApp' : 'Book a free demo'
+// Official WhatsApp glyph (from Meta's WhatsApp brand resources), shown on WhatsApp buttons.
+function WaIcon({ color }: { color: 'white' | 'black' }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className="mf-wa-ico" src={'/whatsapp-glyph-' + color + '.svg'} alt="" aria-hidden="true" />
+}
+
 const DEMO_TARGET = WHATSAPP_LINK ? { target: '_blank', rel: 'noopener noreferrer' } : {}
 
 // A real, scannable QR code (as SVG markup) that opens the demo branch's guest page.
@@ -194,7 +200,8 @@ html{scroll-behavior:smooth}
 .mf-about{max-width:640px;margin:0 auto;text-align:center;font-size:19px;color:var(--ink)}
 .mf-wa{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:8px;background:#1f9d55;color:#fff!important;text-decoration:none;font-weight:700;font-size:15px;padding:12px 18px;border-radius:99px;box-shadow:0 10px 24px #0003}
 .mf-wa:hover{background:#178a49}
-.mf-wa svg{width:20px;height:20px}
+.mf-wa img{width:22px;height:22px;display:block}
+.mf-btn .mf-wa-ico{width:20px;height:20px;display:inline-block;vertical-align:-4px;margin-right:8px}
 .mf-tent small{display:block;margin-top:10px;color:var(--muted);font-size:13px}
 .mf-phone{position:absolute;z-index:2;right:0;bottom:0;width:190px;background:#fff;border:6px solid #1c1c1a;border-radius:28px;padding:14px 12px;box-shadow:0 20px 44px #0003;transform:rotate(3deg)}
 .mf-phone .top{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;margin-bottom:10px}
@@ -280,7 +287,10 @@ export default async function Home() {
               Put a QR code on every table. Guests rate their visit in 30 seconds. You get an instant alert when someone is unhappy, and a weekly summary of how each branch is doing.
             </p>
             <div className="mf-cta">
-              <a className="mf-btn amber" href={DEMO_LINK} {...DEMO_TARGET}>{DEMO_LABEL}</a>
+              <a className="mf-btn amber" href={DEMO_LINK} {...DEMO_TARGET}>
+                {WHATSAPP_LINK && <WaIcon color="black" />}
+                {DEMO_LABEL}
+              </a>
               <a className="mf-btn ghost" href="#how">See how it works</a>
             </div>
             <p className="mf-note">Free for 30 days · No contract · We set everything up for you</p>
@@ -400,7 +410,10 @@ export default async function Home() {
       <section className="mf-final">
         <h2>Ready to hear what your guests really think?</h2>
         <p>Book a free 5-minute demo and see it working for your restaurant.</p>
-        <a className="mf-btn amber" href={DEMO_LINK} {...DEMO_TARGET}>{DEMO_LABEL}</a>
+        <a className="mf-btn amber" href={DEMO_LINK} {...DEMO_TARGET}>
+          {WHATSAPP_LINK && <WaIcon color="black" />}
+          {DEMO_LABEL}
+        </a>
       </section>
 
       <footer className="mf-foot">
@@ -417,9 +430,8 @@ export default async function Home() {
 
       {WHATSAPP_LINK && (
         <a className="mf-wa" href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-            <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z" />
-          </svg>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/whatsapp-glyph-white.svg" alt="" aria-hidden="true" />
           WhatsApp
         </a>
       )}
