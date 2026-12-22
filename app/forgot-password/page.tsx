@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import BrandBar from '@/components/BrandBar'
 import { supabase } from '@/lib/supabase'
 
 export default function ForgotPasswordPage() {
@@ -30,7 +31,10 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 px-4">
+      <div className="w-full max-w-sm">
+        <BrandBar />
+      </div>
       <div className="w-full max-w-sm bg-white p-8 rounded-xl border border-gray-200">
         <h1 className="text-2xl font-bold text-gray-900 mb-1">Reset password</h1>
 

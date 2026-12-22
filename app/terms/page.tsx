@@ -1,11 +1,20 @@
 import Link from 'next/link'
+import type { Metadata } from 'next'
+import BrandBar from '@/components/BrandBar'
+import { CONTACT_EMAIL } from '@/lib/site'
+
+export const metadata: Metadata = {
+  title: 'Terms of Service',
+  alternates: { canonical: '/terms' },
+}
 
 export default function TermsPage() {
   return (
     <div className="min-h-screen bg-gray-50 px-4 py-10">
+      <BrandBar />
       <div className="max-w-2xl mx-auto bg-white rounded-xl border border-gray-200 p-8">
         <h1 className="text-3xl font-bold text-gray-900 mb-1">Terms of Service</h1>
-        <p className="text-sm text-gray-500 mb-8">Last updated: 19 November 2026</p>
+        <p className="text-sm text-gray-500 mb-8">Last updated: 22 December 2026</p>
 
         <div className="space-y-6 text-gray-700 leading-relaxed">
           <section>
@@ -34,6 +43,7 @@ export default function TermsPage() {
               <li>Try to get around the limits that protect against repeated reviews</li>
               <li>Try to access data that belongs to another business</li>
               <li>Interfere with or overload the service</li>
+              <li>Offer discounts, gifts or other rewards in exchange for reviews</li>
               <li>Use the service in a way that breaks the law</li>
             </ul>
             <p className="mt-2">
@@ -98,7 +108,7 @@ export default function TermsPage() {
 
           <section>
             <h2 className="text-lg font-semibold text-gray-900 mb-2">10. Contact</h2>
-            <p>Questions about these terms: dineboostuae@gmail.com.</p>
+            <p>Questions about these terms: {CONTACT_EMAIL}.</p>
           </section>
         </div>
 

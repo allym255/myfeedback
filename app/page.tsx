@@ -1,30 +1,51 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import QRCode from 'qrcode'
+import {
+  ABOUT_TEXT,
+  CONTACT_EMAIL,
+  DEMO_FEEDBACK_URL,
+  DEMO_LINK,
+  FOUNDING_OFFER,
+  PRICE,
+  PRICE_LOCAL,
+  SITE_URL,
+  WHATSAPP_LINK,
+} from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'My Feedback | Guest feedback by QR code for UAE restaurants',
+  title: { absolute: 'My Feedback | Guest feedback by QR code for UAE restaurants' },
   description:
     'Put a QR code on every table, get honest guest feedback in 30 seconds, and an instant alert when someone is unhappy. Free for 30 days, then $29 per branch per month.',
   openGraph: {
     title: 'My Feedback | Hear it from your guests first',
     description:
       'QR code guest feedback for restaurants, cafés and hotels in the UAE. Instant low-rating alerts and a weekly summary. Free for 30 days.',
-    url: 'https://myfeedback.business',
+    url: SITE_URL,
     siteName: 'My Feedback',
     type: 'website',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'My Feedback | Hear it from your guests first',
+    description:
+      'QR code guest feedback for restaurants, cafés and hotels in the UAE. Instant low-rating alerts and a weekly summary. Free for 30 days.',
+  },
+  alternates: { canonical: '/' },
 }
 
-const CONTACT = 'dineboostuae@gmail.com'
-const DEMO_LINK =
-  'mailto:' +
-  CONTACT +
-  '?subject=' +
-  encodeURIComponent('Demo request: My Feedback') +
-  '&body=' +
-  encodeURIComponent(
-    'Hi, I would like a free 5-minute demo.\n\nRestaurant name:\nNumber of branches:\nPhone / WhatsApp:'
-  )
+const DEMO_LABEL = WHATSAPP_LINK ? 'Chat on WhatsApp' : 'Book a free demo'
+const DEMO_TARGET = WHATSAPP_LINK ? { target: '_blank', rel: 'noopener noreferrer' } : {}
+
+// A real, scannable QR code (as SVG markup) that opens the demo branch's guest page.
+async function demoQrSvg(url: string) {
+  if (!url) return ''
+  return QRCode.toString(url, {
+    type: 'svg',
+    margin: 0,
+    color: { dark: '#0f3d36', light: '#ffffff' },
+  })
+}
 
 // Decorative QR-style artwork (not a real, scannable code)
 function QrArt() {
@@ -81,7 +102,7 @@ const steps = [
 const features = [
   {
     title: 'Instant low-rating alerts',
-    text: 'Unhappy guest? Your team gets an email with the rating and comment, so you can put it right before it becomes a public review.',
+    text: 'Unhappy guest? Your team gets an email with the rating and comment, so you can reach the guest and fix the problem while they still care.',
   },
   {
     title: 'Weekly summary every Monday',
@@ -101,7 +122,7 @@ const features = [
   },
   {
     title: 'Made for several branches',
-    text: 'Each company gets its own private login. Owners see all their branches in one place.',
+    text: 'Each business gets its own private login. Owners see all their branches in one place.',
   },
 ]
 
@@ -120,9 +141,20 @@ const faqs = [
   },
   {
     q: 'What happens after the 30 free days?',
-    a: 'It is $29 per branch per month. There is no contract, so you can stop whenever you like.',
+    a: 'After 30 days it is ' + PRICE + ' (' + PRICE_LOCAL + ') per branch per month. There is no contract, so you can stop whenever you like.',
+  },
+  {
+    q: 'Where is my data stored?',
+    a: 'With trusted providers (Supabase for the database, Vercel for hosting), on servers that may be outside the UAE. Each business can only see its own data. Our Privacy Policy has the details.',
   },
 ]
+
+if (DEMO_FEEDBACK_URL) {
+  faqs.unshift({
+    q: 'Can I see a real example?',
+    a: 'Yes. Scan the QR code at the top of this page with your phone and rate a made-up visit, exactly as your guests would.',
+  })
+}
 
 const css = `
 html{scroll-behavior:smooth}
@@ -154,6 +186,15 @@ html{scroll-behavior:smooth}
 .mf-tent{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 22px 18px;width:230px;text-align:center;box-shadow:0 18px 40px #0f3d3622;transform:rotate(-4deg);position:absolute;left:28px;top:96px;z-index:1}
 .mf-tent b{display:block;font-size:17px;font-weight:700;color:var(--green);margin-bottom:10px}
 .mf-qr{width:100%;height:auto;display:block}
+.mf-qr svg{width:100%;height:auto;display:block}
+.mf-note a{color:var(--green);font-weight:600}
+.mf-offer{display:block;background:#fff6dc;border:1px solid #f2d27a;color:#5c4100;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:600;margin:18px 0 0;max-width:520px}
+.mf-pcard .mf-offer{margin:14px auto 0;text-align:center}
+.mf-local{display:block;font-size:14px;color:var(--muted);margin-top:8px}
+.mf-about{max-width:640px;margin:0 auto;text-align:center;font-size:19px;color:var(--ink)}
+.mf-wa{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:8px;background:#1f9d55;color:#fff!important;text-decoration:none;font-weight:700;font-size:15px;padding:12px 18px;border-radius:99px;box-shadow:0 10px 24px #0003}
+.mf-wa:hover{background:#178a49}
+.mf-wa svg{width:20px;height:20px}
 .mf-tent small{display:block;margin-top:10px;color:var(--muted);font-size:13px}
 .mf-phone{position:absolute;z-index:2;right:0;bottom:0;width:190px;background:#fff;border:6px solid #1c1c1a;border-radius:28px;padding:14px 12px;box-shadow:0 20px 44px #0003;transform:rotate(3deg)}
 .mf-phone .top{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;margin-bottom:10px}
@@ -212,7 +253,8 @@ html{scroll-behavior:smooth}
 }
 `
 
-export default function Home() {
+export default async function Home() {
+  const qrSvg = await demoQrSvg(DEMO_FEEDBACK_URL)
   return (
     <div className="mf">
       <style>{css}</style>
@@ -226,7 +268,7 @@ export default function Home() {
             <a className="hide-sm" href="#how">How it works</a>
             <a className="hide-sm" href="#pricing">Pricing</a>
             <Link href="/login">Log in</Link>
-            <a className="mf-btn" href={DEMO_LINK}>Book a demo</a>
+            <a className="mf-btn" href={DEMO_LINK} {...DEMO_TARGET}>Book a demo</a>
           </div>
         </nav>
 
@@ -238,10 +280,16 @@ export default function Home() {
               Put a QR code on every table. Guests rate their visit in 30 seconds. You get an instant alert when someone is unhappy, and a weekly summary of how each branch is doing.
             </p>
             <div className="mf-cta">
-              <a className="mf-btn amber" href={DEMO_LINK}>Book a free demo</a>
+              <a className="mf-btn amber" href={DEMO_LINK} {...DEMO_TARGET}>{DEMO_LABEL}</a>
               <a className="mf-btn ghost" href="#how">See how it works</a>
             </div>
             <p className="mf-note">Free for 30 days · No contract · We set everything up for you</p>
+            {FOUNDING_OFFER && <p className="mf-offer">{FOUNDING_OFFER}</p>}
+            {DEMO_FEEDBACK_URL && (
+              <p className="mf-note">
+                <a href={DEMO_FEEDBACK_URL}>Or try the guest page yourself →</a>
+              </p>
+            )}
           </div>
 
           <div className="mf-visual" aria-hidden="true">
@@ -252,15 +300,19 @@ export default function Home() {
             </div>
             <div className="mf-tent">
               <b>How was your visit?</b>
-              <QrArt />
-              <small>Scan to rate · 30 seconds</small>
+              {qrSvg ? (
+                <div className="mf-qr" dangerouslySetInnerHTML={{ __html: qrSvg }} />
+              ) : (
+                <QrArt />
+              )}
+              <small>{qrSvg ? 'Scan it now · try it as a guest' : 'Scan to rate · 30 seconds'}</small>
             </div>
             <div className="mf-phone">
               <div className="top"><span className="dot" /> Your Restaurant</div>
-              <div className="row"><span>Overall</span><span className="st">5 / 5</span></div>
-              <div className="row"><span>Speed</span><span className="st">4 / 5</span></div>
-              <div className="row"><span>Friendly staff</span><span className="st">5 / 5</span></div>
-              <div className="row"><span>Cleanliness</span><span className="st">5 / 5</span></div>
+              <div className="row"><span>Overall</span><span className="st">2 / 5</span></div>
+              <div className="row"><span>Speed</span><span className="st">1 / 5</span></div>
+              <div className="row"><span>Friendly staff</span><span className="st">4 / 5</span></div>
+              <div className="row"><span>Cleanliness</span><span className="st">4 / 5</span></div>
               <div className="go">Send feedback</div>
             </div>
           </div>
@@ -304,7 +356,9 @@ export default function Home() {
           <p className="mf-sub">Try it free for 30 days. Keep it only if it helps you.</p>
           <div className="mf-pcard">
             <span className="mf-free">30 days free</span>
-            <div className="mf-amt">$29 <small>per branch / month</small></div>
+            <div className="mf-amt">{PRICE} <small>per branch / month</small></div>
+            <span className="mf-local">{PRICE_LOCAL}</span>
+            {FOUNDING_OFFER && <span className="mf-offer">{FOUNDING_OFFER}</span>}
             <ul className="mf-list">
               <li>QR code for every branch, with your logo and colours</li>
               <li>Instant email alerts for low ratings</li>
@@ -314,10 +368,19 @@ export default function Home() {
               <li>We set everything up for you</li>
               <li>No contract, stop whenever you like</li>
             </ul>
-            <a className="mf-btn amber" href={DEMO_LINK}>Start your free month</a>
+            <a className="mf-btn amber" href={DEMO_LINK} {...DEMO_TARGET}>Start my 30 free days</a>
           </div>
         </div>
       </section>
+
+      {ABOUT_TEXT && (
+        <section className="mf-sec white">
+          <div className="mf-wrap">
+            <h2>Who we are</h2>
+            <p className="mf-about" style={{ marginTop: 18 }}>{ABOUT_TEXT}</p>
+          </div>
+        </section>
+      )}
 
       <section className="mf-sec">
         <div className="mf-wrap">
@@ -337,7 +400,7 @@ export default function Home() {
       <section className="mf-final">
         <h2>Ready to hear what your guests really think?</h2>
         <p>Book a free 5-minute demo and see it working for your restaurant.</p>
-        <a className="mf-btn amber" href={DEMO_LINK}>Book a free demo</a>
+        <a className="mf-btn amber" href={DEMO_LINK} {...DEMO_TARGET}>{DEMO_LABEL}</a>
       </section>
 
       <footer className="mf-foot">
@@ -347,10 +410,19 @@ export default function Home() {
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
             <Link href="/login">Log in</Link>
-            <a href={'mailto:' + CONTACT}>{CONTACT}</a>
+            <a href={'mailto:' + CONTACT_EMAIL}>{CONTACT_EMAIL}</a>
           </span>
         </div>
       </footer>
+
+      {WHATSAPP_LINK && (
+        <a className="mf-wa" href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z" />
+          </svg>
+          WhatsApp
+        </a>
+      )}
     </div>
   )
 }
