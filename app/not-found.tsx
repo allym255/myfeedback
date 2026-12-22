@@ -22,6 +22,15 @@ export default function NotFound() {
           className="px-5 py-3 rounded-xl font-semibold border-2"
           style={{ borderColor: '#0f3d36', color: '#0f3d36' }}
         >
+          {WHATSAPP_LINK && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src="/whatsapp-glyph-green.svg"
+              alt=""
+              aria-hidden="true"
+              className="inline-block w-5 h-5 mr-2 align-[-4px]"
+            />
+          )}
           {WHATSAPP_LINK ? 'Chat on WhatsApp' : 'Contact us'}
         </a>
       </div>
