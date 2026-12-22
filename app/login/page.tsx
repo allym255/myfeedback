@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import BrandBar from '@/components/BrandBar'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 
@@ -39,6 +40,9 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 px-4">
+      <div className="w-full max-w-sm">
+        <BrandBar />
+      </div>
       <form
         onSubmit={signIn}
         className="w-full max-w-sm bg-white p-8 rounded-xl border border-gray-200"

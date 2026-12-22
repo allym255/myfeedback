@@ -1,8 +1,17 @@
 import Link from 'next/link'
+import type { Metadata } from 'next'
+import BrandBar from '@/components/BrandBar'
+import { CONTACT_EMAIL } from '@/lib/site'
+
+export const metadata: Metadata = {
+  title: 'Privacy Policy',
+  alternates: { canonical: '/privacy' },
+}
 
 export default function PrivacyPage() {
   return (
     <div className="min-h-screen bg-gray-50 px-4 py-10">
+      <BrandBar />
       <div className="max-w-2xl mx-auto bg-white rounded-xl border border-gray-200 p-8">
         <h1 className="text-3xl font-bold text-gray-900 mb-1">Privacy Policy</h1>
         <p className="text-sm text-gray-500 mb-8">Last updated: 19 November 2026</p>
@@ -14,7 +23,7 @@ export default function PrivacyPage() {
               My Feedback (myfeedback.business) provides a customer feedback service to
               restaurants, cafes and other businesses (the &quot;Businesses&quot;). Guests
               scan a QR code and leave a rating for the Business. You can contact us at
-              dineboostuae@gmail.com.
+              {' '}{CONTACT_EMAIL}.
             </p>
           </section>
 
@@ -88,7 +97,7 @@ export default function PrivacyPage() {
               You can ask us to give you access to, correct or delete personal data we hold
               about you, in line with applicable UAE data protection law. Because feedback is
               not linked to your name, please tell us the venue, the date and the time of
-              your feedback so that we can find it. Write to dineboostuae@gmail.com.
+              your feedback so that we can find it. Write to {CONTACT_EMAIL}.
             </p>
           </section>
 
