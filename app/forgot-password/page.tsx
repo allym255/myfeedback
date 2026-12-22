@@ -21,7 +21,15 @@ export default function ForgotPasswordPage() {
     })
 
     if (resetError) {
-      setError('Could not send the email. Please try again in a few minutes.')
+      // Show the real reason, so a rate limit or an email setup problem is easy to spot.
+      const msg = resetError.message || ''
+      if (resetError.status === 429 || /rate limit/i.test(msg)) {
+        setError('Too many reset emails were sent recently. Please wait an hour and try again.')
+      } else if (/not authorized/i.test(msg)) {
+        setError('Password emails are not set up for this address yet. Please contact support.')
+      } else {
+        setError('Could not send the email (' + (msg || 'unknown error') + '). Please try again later.')
+      }
       setBusy(false)
       return
     }
