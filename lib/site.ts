@@ -4,9 +4,8 @@
 export const SITE_URL = 'https://myfeedback.business'
 
 // Email shown on the site and used when WhatsApp is not set.
-// Change to an address on your own domain (for example hello@myfeedback.business)
-// once that inbox works.
-export const CONTACT_EMAIL = 'hello@myfeedback.business'
+// Change to 'hello@myfeedback.business' once that inbox works.
+export const CONTACT_EMAIL = 'allym255m@gmail.com'
 
 // WhatsApp number in international format, digits only: no +, spaces or dashes.
 // Example: '971501234567'. When set, every demo button opens WhatsApp and a
